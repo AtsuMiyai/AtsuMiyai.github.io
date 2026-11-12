@@ -361,11 +361,23 @@
       margin-top: 15px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
+
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 0.9rem;
+    }
+    .lang-switch a { text-decoration: none; color: #777; padding: 3px 8px; }
+    .lang-switch a:hover { color: var(--secondary-color); }
+    .lang-switch .active { font-weight: bold; color: var(--primary-color); padding: 3px 8px; border-bottom: 2px solid var(--secondary-color); }
+    header { position: relative; }
   </style>
 </head>
 
 <body>
   <header>
+    <div class="lang-switch"><span class="active">English</span> | <a href="ja.html">日本語</a></div>
     <div class="container">
       <div class="profile-container">
         <div class="profile-info">
@@ -419,7 +431,7 @@
   <section id="publications">
     <div class="container">
       <h2 class="section-title">Selected Publications</h2>
-      *: Equal Contributions; ✝: My Advisee
+      *: Equal Contributions; ✝: My Mentee
 
       <div class="year-section">
         <h3 class="year-heading">Agent, AI4Science</h3>

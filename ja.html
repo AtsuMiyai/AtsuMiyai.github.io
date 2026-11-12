@@ -1,0 +1,849 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Atsuyuki Miyai 宮井 淳行</title>
+  <meta name="author" content="Atsuyuki Miyai 宮井 淳行">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="31ZvV8lDKRzmoX4jcWhS1mvt2mwfbRqbmh8XR1LRI1U" />
+  <style>
+    :root {
+      --primary-color: #333;
+      --secondary-color: #f09228;
+      --text-color: #333;
+      --light-bg: #f8f9fa;
+      --border-color: #eaeaea;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header {
+      padding: 60px 0 40px;
+      text-align: center;
+      background: linear-gradient(160deg, #ffffff 0%, #f0f8ff 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .profile-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+    
+    
+    .profile-info {
+      max-width: 800px;
+      text-align: left;
+    }
+    
+    .name-with-photo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .profile-image-small {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0;
+      color: var(--primary-color);
+    }
+    
+    .bio {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+    
+    .highlight {
+      background-color: #ffffd0;
+      padding: 2px 5px;
+      font-weight: bold;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .social-links a {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 25px;
+      background-color: var(--primary-color);
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-3px);
+    }
+    
+    section {
+      padding: 50px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      position: relative;
+      padding-bottom: 10px;
+      color: var(--primary-color);
+    }
+    
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 70px;
+      height: 3px;
+      background-color: var(--secondary-color);
+    }
+    
+    .timeline {
+      position: relative;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      width: 2px;
+      background-color: #e6e6e6;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+    }
+    
+    .timeline-item {
+      margin-bottom: 30px;
+      position: relative;
+      padding-left: 50px;
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      left: 13px;
+      top: 5px;
+    }
+    
+    .timeline-date {
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+    
+    .timeline-content {
+      background-color: var(--light-bg);
+      padding: 20px;
+      border-radius: 8px;
+    }
+    
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+    
+    .pub-card {
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .pub-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+    
+    .pub-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    
+    .pub-content {
+      padding: 20px;
+    }
+    
+    .pub-title {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+    
+    .pub-authors {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #555;
+    }
+    
+    .pub-venue {
+      font-style: italic;
+      margin-bottom: 15px;
+      color: #777;
+    }
+    
+    .pub-links {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .pub-links a {
+      display: inline-block;
+      padding: 5px 10px;
+      background-color: #f0f0f0;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+    
+    .pub-links a:hover {
+      background-color: #e0e0e0;
+    }
+    
+    .news-item {
+      padding: 15px;
+      border-left: 3px solid var(--primary-color);
+      margin-bottom: 15px;
+      background-color: var(--light-bg);
+    }
+    
+    .news-date {
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+    
+    .awards-list li {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    
+    .award-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: var(--primary-color);
+    }
+    
+    .internship-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .internship-logo {
+      max-width: 150px;
+      min-width: 100px;
+    }
+    
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .activity-card {
+      background-color: var(--light-bg);
+      padding: 20px;
+      border-radius: 8px;
+      height: 100%;
+    }
+    
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      background-color: var(--light-bg);
+      color: #777;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .pub-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .internship-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .activities-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .profile-container {
+        flex-direction: column;
+      }
+    }
+
+    /* Enhanced Publication Formatting */
+    .year-section {
+      margin-bottom: 30px;
+    }
+
+    .year-heading {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--primary-color);
+    }
+
+    .publication-list {
+      list-style-type: none;
+    }
+
+    .publication-item {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .publication-item:last-child {
+      border-bottom: none;
+    }
+
+    .publication-image {
+      max-width: 100%;
+      border-radius: 5px;
+      margin-top: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 0.9rem;
+    }
+    .lang-switch a { text-decoration: none; color: #777; padding: 3px 8px; }
+    .lang-switch a:hover { color: var(--secondary-color); }
+    .lang-switch .active { font-weight: bold; color: var(--primary-color); padding: 3px 8px; border-bottom: 2px solid var(--secondary-color); }
+    header { position: relative; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="lang-switch"><a href="index.html">English</a> | <span class="active">日本語</span></div>
+    <div class="container">
+      <div class="profile-container">
+        <div class="profile-info">
+          <div class="name-with-photo">
+            <h1>Atsuyuki Miyai 宮井 淳行</h1>
+            <img class="profile-image-small" src="images/top_image/top_image.jpg" alt="Atsuyuki Miyai">
+          </div>
+          <p class="bio">東京大学 <a href="https://www.cvm.t.u-tokyo.ac.jp/en/index.html">山崎研究室</a> 博士課程3年（最終学年）に在籍しています 🇯🇵。</p>
+          <p class="bio">研究分野は以下の通りです。</p>
+          <ul class="bio">
+            <li><strong>自己進化AIとAutoResearch (2025-):</strong> 研究プロセスを自律的に実行・評価・改善する自己進化型AIエージェントと、より広い実世界タスクのためのベンチマークを開発しています（<a href="https://arxiv.org/abs/2511.04583">Jr. AI Scientist</a>, <a href="https://arxiv.org/abs/2604.01128">PaperRecon</a>, <a href="https://arxiv.org/abs/2608.20169">Task-CoEvolve</a>, <a href="https://arxiv.org/abs/2506.01952">WebChoreArena</a>）。</li>
+            <li><strong>日本語LMMの研究 (2024-):</strong> 広く使われている日本語ベンチマーク（<a href="https://arxiv.org/abs/2410.17250">JMMMU</a>, <a href="https://arxiv.org/abs/2512.14620">JMMMU-Pro</a>）の構築や、マンガなどのポップカルチャーに関するLMMの研究（<a href="https://arxiv.org/abs/2505.20298">MangaLMM</a>, <a href="https://arxiv.org/abs/2605.21182">Manga109-v2026</a>）を行っています。</li>
+            <li><strong>基盤モデルの安全性 (2022-2024):</strong> VLM時代のOOD検出について、代表的な研究と<a href="https://arxiv.org/abs/2407.21794">サーベイ論文</a>を通じてコミュニティの発展に貢献してきました。また、LMM向けに頑健な理解評価の枠組み<a href="https://arxiv.org/abs/2403.20331">UPD</a>を提案しました。</li>
+          </ul>
+          <p class="bio">研究コミュニティがオープンソース活動を進められるようなプラットフォーム作りに関心があります。新しいタスク設計、ベースライン手法、データセット構築、サーベイ論文の提供などに取り組んでいます。</p>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="mailto:miyai@hal.t.u-tokyo.ac.jp">メール</a>
+        <a href="https://twitter.com/AtsuMiyaiAM">Twitter</a>
+        <a href="https://github.com/AtsuMiyai">Github</a>
+        <a href="https://scholar.google.co.jp/citations?user=BazeMhAAAAAJ">Google Scholar</a>
+        <a href="https://www.semanticscholar.org/author/Atsuyuki-Miyai/2188735058">Semantic Scholar</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="news">
+    <div class="container">
+      <h2 class="section-title">最新ニュース</h2>
+      <div class="news-list">
+        <div class="news-item">
+          <span class="news-date">2026.07:</span> 🎉 <a href="https://arxiv.org/abs/2506.01952">WebChoreArena</a>がCOLM2026に、<a href="https://arxiv.org/abs/2608.08814">360CityArena</a>がECCV2026に採択されました！
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026.03:</span> 🎉 <a href="https://arxiv.org/abs/2604.01128">Paper Reconstruction Evaluation</a>を公開しました！
+        </div>
+        <div class="news-item">
+          <span class="news-date">2026.02:</span> 🎉 <a href="https://arxiv.org/abs/2511.04583">Jr. AI Scientist</a>がTMLR2026に採択されました。
+        </div>
+        <div class="news-item">
+          <span class="news-date">2025.12:</span> 🎉 <a href="https://mmmu-japanese-benchmark.github.io/JMMMU_Pro/">JMMMU-ProとVibe Benchmark Construction</a>を公開しました！ぜひご覧ください！
+        </div>
+        <div class="news-item">
+          <span class="news-date">2025.11:</span> 🎉 SOTAのAI Scientistである<a href="https://arxiv.org/abs/2511.04583">Jr. AI Scientist</a>を公開しました！その能力とリスクをぜひご確認ください。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="container">
+      <h2 class="section-title">主要論文</h2>
+      *: 共同第一著者; ✝: メンターした学生
+
+      <div class="year-section">
+        <h3 class="year-heading">エージェント, AI4Science</h3>
+        <ul class="publication-list">
+          <li class="publication-item">
+            <div class="pub-title">Task-CoEvolve: Efficient Harness Optimization via Adaptive Validation Task Selection</div>
+            <div class="pub-authors">
+              <u>Atsuyuki Miyai</u>,
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa*</a>,
+              <a href='https://scholar.google.com/citations?user=rE9iY5MAAAAJ&hl=en'>Toshihiko Yamasaki*</a>
+            </div>
+            <div class="pub-venue">arXiv, 2026</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2608.20169">paper</a>
+              <a href="https://github.com/Agent4Science-UTokyo/Task-CoEvolve">code</a>
+            </div>
+            <img class="publication-image" src="images/taskcoevolve/overview.png" alt="Task-CoEvolve" style="width: 500px;">
+          </li>
+          <li class="publication-item">
+            <div class="pub-title">Paper Reconstruction Evaluation: Evaluating Presentation and Hallucination in AI-written Papers</div>
+            <div class="pub-authors">
+              <u>Atsuyuki Miyai</u>,
+              Mashiro Toyooka*,
+              <a href='https://zaiyingzhao.github.io/'>Zaiying Zhao*</a>,
+              Kenta Watanabe*,
+              <a href='https://scholar.google.com/citations?user=rE9iY5MAAAAJ&hl=en'>Toshihiko Yamasaki</a>,
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            </div>
+            <div class="pub-venue">arXiv, 2026</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/pdf/2604.01128">paper</a>
+              <a href="https://agent4science-utokyo.github.io/PaperRecon_HP/">project page</a>
+              <a href="https://github.com/Agent4Science-UTokyo/PaperRecon">code</a>
+            </div>
+            <img class="publication-image" src="images/paper_recon/pr_eval.png" alt="pr_eval" style="width: 500px;">
+          </li>
+          <li class="publication-item">
+            <div class="pub-title">Jr. AI Scientist and Its Risk Report: Autonomous Scientific Exploration from a Baseline Paper</div>
+            <div class="pub-authors">
+              <u>Atsuyuki Miyai*</u>,
+              Mashiro Toyooka*,
+              <a href='https://otonari726.github.io/'>Takashi Otonari</a>,
+              <a href='https://zaiyingzhao.github.io/'>Zaiying Zhao</a>,
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            </div>
+            <div class="pub-venue">TMLR, 2026</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2511.04583">paper</a>
+              <a href="https://github.com/Agent4Science-UTokyo/Jr.AI-Scientist">code</a>
+            </div>
+            <img class="publication-image" src="images/ai-scientist/jr.aiscientist.png" alt="aiscientist" style="width: 500px;">
+          </li>
+          <li class="publication-item">
+            <div class="pub-title">WebChoreArena: Evaluating Web Browsing Agents on Realistic Tedious Web Tasks</div>
+            <div class="pub-authors">
+              <u>Atsuyuki Miyai</u>,
+              <a href='https://zaiyingzhao.github.io/'>Zaiying Zhao</a>,
+              <a href='https://www.sri.inf.ethz.ch/people/kazuki'>Kazuki Egashira</a>,
+              <a href='https://atsukisato.github.io/'>Atsuki Sato</a>,
+              Tatsumi Sunada,
+              <a href='https://www.linkedin.com/in/shota-onohara/'>Shota Onohara</a>,
+              Hiromasa Yamanishi,
+              Mashiro Toyooka,
+              Kunato Nishina,
+              Ryoma Maeda,
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>,
+              <a href='https://scholar.google.com/citations?user=rE9iY5MAAAAJ&hl=en'>Toshihiko Yamasaki</a>
+            </div>
+            <div class="pub-venue">COLM, 2026</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2506.01952">paper</a>
+              <a href="https://webchorearena.github.io/">project page</a>
+              <a href="https://github.com/WebChoreArena/WebChoreArena">code</a>
+              <a href="https://x.com/AtsuMiyaiAM/status/1929737204869615933">X (Twitter)</a>
+            </div>
+            <img class="publication-image" src="images/webchorearena/teaser.png" alt="webchorearena" style="width: 500px;">
+          </li>
+        </ul>
+      </div>
+
+      <div class="year-section">
+        <h3 class="year-heading">日本語LMM研究</h3>
+        <ul class="publication-list">
+          <li class="publication-item">
+            <div class="pub-title">360CityArena: A Realistic Virtual Urban Navigation Benchmark for Embodied Agents</div>
+            <div class="pub-authors">
+              Kenta Watanabe✝,
+              <u>Atsuyuki Miyai (Proj. Management)</u>,
+              Mizuki Takenawa,
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>,
+              <a href='https://scholar.google.com/citations?user=rE9iY5MAAAAJ&hl=en'>Toshihiko Yamasaki</a>
+            </div>
+            <div class="pub-venue">ECCV, 2026</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2608.08814">paper</a>
+              <a href="https://360mm-team.github.io/360CityArena/">project</a>
+            </div>
+            <img class="publication-image" src="images/360city/overview.png" alt="360CityArena" style="width: 550px;">
+          </li>
+          <li class="publication-item">
+            <div class="pub-title">Manga109-v2026: Revisiting Manga109 Annotations for Modern Manga Understanding</div>
+            <div class="pub-authors">
+              <a href='https://jeonghunbaek.net/5e50812ade674698bdffe7f4eac5c745/'>Jeonghun Baek*</a>,
+              <u>Atsuyuki Miyai* (Proj. Management)</u>,
+              <a href='https://www.linkedin.com/in/shota-onohara/'>Shota Onohara*</a>,
+              <a href="https://woodrush.github.io/">Hikaru Ikuta</a>,
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            </div>
+            <div class="pub-venue">ICML Culture × AI Workshop, 2026</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2605.21182">paper</a>
+              <a href="https://manga109.github.io/manga109-project-website/ja/index.html">project</a>
+              <a href="https://huggingface.co/datasets/hal-utokyo/Manga109">Manga109</a>
+              <a href="https://huggingface.co/datasets/hal-utokyo/Manga109-s">Manga109-s</a>
+            </div>
+            <img class="publication-image" src="images/manga109_v2026/manga109_v2026.png" alt="Manga109-v2026" style="width: 400px;">
+          </li>
+          <li class="publication-item">
+            <div class="pub-title">JMMMU-Pro: Image-based Japanese Multi-discipline Multimodal Understanding Benchmark via Vibe Benchmark Construction</div>
+            <div class="pub-authors"> 
+              <u>Atsuyuki Miyai</u>, 
+              <a href='https://www.linkedin.com/in/shota-onohara/'>Shota Onohara</a>,
+              <a href='https://jeonghunbaek.net/5e50812ade674698bdffe7f4eac5c745/'>Jeonghun Baek</a>,
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            </div>
+            <div class="pub-venue">arXiv, 2025</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2512.14620">paper</a>
+              <a href="https://mmmu-japanese-benchmark.github.io/JMMMU_Pro/">project</a>
+              <a href="https://huggingface.co/datasets/JMMMU/JMMMU-Pro">dataset</a>
+              <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval">code</a>
+              <a href="https://huggingface.co/spaces/JMMMU/JMMMU-Pro_Leaderboard">leaderboard</a>
+            </div>
+            <img class="publication-image" src="images/jmmmu/jmmmu_pro_teaser.png" alt="JMMMU-Pro" style="width: 600px;">
+          </li>
+          <li class="publication-item">
+            <div class="pub-title">MangaVQA and MangaLMM: A Benchmark and Specialized Model for Multimodal Manga Understanding</div>
+            <div class="pub-authors">
+              <a href='https://jeonghunbaek.net/5e50812ade674698bdffe7f4eac5c745/'>Jeonghun Baek*</a>,
+              <a href='https://www.sri.inf.ethz.ch/people/kazuki'>Kazuki Egashira*</a>,  
+              <a href='https://www.linkedin.com/in/shota-onohara/'>Shota Onohara*</a>, 
+              <u>Atsuyuki Miyai* (Proj. Management)</u>, 
+              <a href='https://imajuku.tech/'>Yuki Imajuku</a>, 
+              <a href="https://woodrush.github.io/">Hikaru Ikuta</a>,  
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            </div>
+            <div class="pub-venue">EACL (Findings), 2026</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2505.20298">paper</a>
+              <a href="https://github.com/manga109/MangaLMM/">code</a>
+              <a href="https://huggingface.co/collections/hal-utokyo/mangavqa-and-mangaocr-6825d3bc47b6bf2169767474">dataset</a>
+              <a href="https://x.com/AtsuMiyaiAM/status/1927211582922080621">X (Twitter)</a>
+            </div>
+            <img class="publication-image" src="images/mangalmm/mangalmm.png" alt="mangalmm" style="width: 600px;">
+          </li>
+
+          <li class="publication-item">
+            <div class="pub-title">JMMMU: A Japanese Massive Multi-discipline Multimodal Understanding Benchmark for Culture-aware Evaluation</div>
+            <div class="pub-authors">
+              <a href='https://www.linkedin.com/in/shota-onohara/'>Shota Onohara✝*</a>, 
+              <u>Atsuyuki Miyai* (Proj. Management)</u>, 
+              <a href='https://imajuku.tech/'>Yuki Imajuku*</a>, 
+              <a href='https://www.sri.inf.ethz.ch/people/kazuki'>Kazuki Egashira*</a>, 
+              <a href='https://jeonghunbaek.net/5e50812ade674698bdffe7f4eac5c745/'>Jeonghun Baek*</a>, 
+              <a href="https://xiangyue9607.github.io/">Xiang Yue</a>, 
+              <a href="https://www.phontron.com/index.php">Graham Neubig</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            </div>
+            <div class="pub-venue">NAACL (main), 2025</div>
+            <div class="pub-venue">NeurIPS EvalEval Workshop Oral Presentation, 2024 (preliminary version)</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2410.17250">paper</a>
+              <a href="https://mmmu-japanese-benchmark.github.io/JMMMU/">project</a>
+              <a href="https://huggingface.co/datasets/JMMMU/JMMMU">dataset</a>
+              <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval">code</a>
+              <a href="https://huggingface.co/spaces/JMMMU/JMMMU_Leaderboard">leaderboard</a>
+            </div>
+            <img class="publication-image" src="images/jmmmu/jmmmu_teaser.png" alt="JMMMU" style="width: 600px;">
+          </li>
+        </ul>
+      </div>
+
+      <div class="year-section">
+        <h3 class="year-heading">基盤モデルの安全性</h3>
+        <ul class="publication-list">
+          <li class="publication-item">
+            <div class="pub-title">Generalized Out-of-Distribution Detection and Beyond in Vision Language Model Era: A Survey</div>
+            <div class="pub-authors">
+              <u>Atsuyuki Miyai</u>, 
+              <a href='https://jingkang50.github.io/'>Jingkang Yang</a>, 
+              <a href='https://zjysteven.github.io/'>Jingyang Zhang</a>, 
+              <a href='https://alvinmingsf.github.io/'>Yifei Ming</a>, 
+              <a href="https://yueqianlin.com/">Yueqian Lin</a>, 
+              <a href="https://yu1ut.com/">Qing Yu</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=2bCSG1AAAAAJ&hl=en/">Go Irie</a>, 
+              <a href="https://raihanjoty.github.io/">Shafiq Joty</a>, 
+              <a href='https://pages.cs.wisc.edu/~sharonli/'>Yixuan Li</a>, 
+              <a href='https://ece.duke.edu/faculty/hai-helen-li'>Hai Li</a>, 
+              <a href='https://liuziwei7.github.io/'>Ziwei Liu</a>, 
+              <a href='https://scholar.google.com/citations?user=rE9iY5MAAAAJ&hl=en'>Toshihiko Yamasaki</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            </div>
+            <div class="pub-venue">TMLR, 2025</div>
+            <div class="pub-links">
+              <a href="http://arxiv.org/abs/2407.21794">paper</a>
+              <a href="https://github.com/AtsuMiyai/Awesome-OOD-VLM">code</a>
+            </div>
+            <img class="publication-image" src="images/ood_survey/generalized_ood_v2.png" alt="OOD Survey" style="width: 600px;">
+          </li>
+          
+          <li class="publication-item">
+            <div class="pub-title">Unsolvable Problem Detection: Robust Understanding Evaluation for Large Multimodal Models</div>
+              <u>Atsuyuki Miyai</u>, 
+              <a href='https://jingkang50.github.io/'>Jingkang Yang</a>, 
+              <a href='https://zjysteven.github.io/'>Jingyang Zhang</a>, 
+              <a href='https://alvinmingsf.github.io/'>Yifei Ming</a>, 
+              <a href="https://yu1ut.com/">Qing Yu</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=2bCSG1AAAAAJ&hl=en/">Go Irie</a>, 
+              <a href='https://pages.cs.wisc.edu/~sharonli/'>Yixuan Li</a>, 
+              <a href='https://ece.duke.edu/faculty/hai-helen-li'>Hai Li</a>, 
+              <a href='https://liuziwei7.github.io/'>Ziwei Liu</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            <div class="pub-venue">ACL (main), 2025</div>
+            <div class="pub-venue">ICLR Workshop on Reliable and Responsible Foundation Models, 2024 (preliminary version)</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2403.20331">paper</a>
+              <a href="https://github.com/AtsuMiyai/UPD">code</a>
+              <a href="https://huggingface.co/datasets/MM-UPD/MM-UPD">dataset</a>
+              <a href="https://huggingface.co/spaces/MM-UPD/MM-UPD_Leaderboard">leaderboard</a>
+            </div>
+            <img class="publication-image" src="images/UPD/upd.png" alt="UPD" style="width: 600px;">
+          </li>
+          <li class="publication-item">
+            <div class="pub-title">GL-MCM: Global and Local Maximum Concept Matching for Zero-Shot Out-of-Distribution Detection</div>
+            <div class="pub-authors">
+              <u>Atsuyuki Miyai</u>, 
+              <a href="https://yu1ut.com/">Qing Yu</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=2bCSG1AAAAAJ&hl=en/">Go Irie</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            </div>
+            <div class="pub-venue">International Journal of Computer Vision (IJCV), 2025</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2304.04521">paper</a>
+              <a href="https://github.com/AtsuMiyai/GL-MCM">code</a>
+            </div>
+            <img class="publication-image" src="images/id_detection/glmcm.png" alt="GL-MCM" style="width: 600px;">
+          </li>
+          <li class="publication-item">
+            <div class="pub-title">LoCoOp: Few-Shot Out-of-Distribution Detection via Prompt Learning</div>
+              <u>Atsuyuki Miyai</u>,
+              <a href="https://yu1ut.com/">Qing Yu</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=2bCSG1AAAAAJ&hl=en/">Go Irie</a>, 
+              <a href="https://scholar.google.co.jp/citations?user=CJRhhi0AAAAJ&hl=ja">Kiyoharu Aizawa</a>
+            <div class="pub-venue">Neural Information Processing Systems (NeurIPS), 2023</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2306.01293">paper</a>
+              <a href="https://github.com/AtsuMiyai/LoCoOp">code</a>
+            </div>
+            <img class="publication-image" src="images/LoCoOp/framework.png" alt="LoCoOp" style="width: 600px;">
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">学歴</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2024.4 - 現在</div>
+            <h3>東京大学</h3>
+            <p>情報理工学系研究科 博士課程</p>
+            <p>指導教員: 山崎 俊彦 教授</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2022.4 - 2024.3</div>
+            <h3>東京大学</h3>
+            <p>学際情報学府 修士課程</p>
+            <p>指導教員: 相澤 清晴 教授</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2018.4 - 2022.3</div>
+            <h3>東京大学</h3>
+            <p>工学部 学士課程</p>
+            <p>電子情報工学科</p>
+            <p>指導教員: 相澤 清晴 教授</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="awards">
+    <div class="container">
+      <h2 class="section-title">受賞・講演</h2>
+      <ul class="awards-list">
+        <li>
+          <div class="award-title">2024.8: LoCoOp 招待講演 @MIRU 2024</div>
+        </li>
+        <li>
+          <div class="award-title">2024.3: 研究科長賞・最優秀修士論文賞</div>
+        </li>
+        <li>
+          <div class="award-title">2024.2: IE Award @IE (画像工学研究会) Feb. 2024</div>
+        </li>
+        <li>
+          <div class="award-title">2023.7: MIRU 2023 インタラクティブ発表賞</div>
+        </li>
+        <li>
+          <div class="award-title">2022.7: MIRU 2022 学生論文賞</div>
+          <p>画像の認識・理解シンポジウム（MIRU）実行委員会より学生論文賞を受賞（コンピュータビジョン分野の日本を代表する学術会議）。</p>
+          <p>詳細は<a href="https://sites.google.com/view/miru2022/home/award?authuser=0">公式ページ</a>をご覧ください。</p>
+        </li>
+        <li>
+          <div class="award-title">2022.3: 情報処理学会 2022 学生奨励賞</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- <section id="internships">
+    <div class="container">
+      <h2 class="section-title">Internship Experience</h2>
+      <div class="internship-item">
+        <img class="internship-logo" src="images/internship/sb_int.png" alt="OMRON SINICX">
+        <div>
+          <h3>SB Intuitions (2026.2 - 2026.4)</h3>
+          <p>Research Internship</p>
+          <p>Mentors: Toshiyuki Tanaka</a>, <a href="https://mikittt.github.io/">Mikihiro Tanaka</a></p>
+        </div>
+      </div>
+      <div class="internship-item">
+        <img class="internship-logo" src="images/internship/omron-logo.svg" alt="OMRON SINICX">
+        <div>
+          <h3>OMRON SINICX (2023.6 - 2023.12)</h3>
+          <p>Research Internship</p>
+          <p>Mentors: <a href="https://yoshitakaushiku.net/index_ja.html">Dr. Yoshitaka Ushiku</a>, <a href="https://atsushihashimoto.github.io/cv/">Dr. Atsushi Hashimoto</a>, <a href="https://ksaito-ut.github.io/">Dr. Kuniaki Saito</a></p>
+        </div>
+      </div>
+      <div class="internship-item">
+        <img class="internship-logo" src="images/internship/pfn.png" alt="Preferred Networks">
+        <div>
+          <h3>Preferred Networks (2022.8 - 2022.9)</h3>
+          <p>Research Internship</p>
+          <p>Mentors: <a href="https://scholar.google.co.jp/citations?user=oY1gA10AAAAJ&hl=en">Dr. Masanori Koyama</a>, <a href="https://scholar.google.com/citations?user=lDXTuNIAAAAJ&hl=ja">Dr. Kohei Hayashi</a>, <a href="https://scholar.google.com/citations?user=UwuggM4AAAAJ&hl=ja">Dr. Yuta Kikuchi</a>, Dr. Yoshihiro Yamada</p>
+        </div>
+      </div>
+      <div class="internship-item">
+        <img class="internship-logo" src="images/internship/pluszero.png" alt="Pluszero Inc.">
+        <div>
+          <h3>Pluszero Inc. (2020.10 - 2023.03)</h3>
+          <p>Project Engineer</p>
+          <p>I tackle natural language processing.</p>
+        </div>
+      </div>
+    </div>
+  </section> -->
+
+  <section id="activities">
+    <div class="container">
+      <h2 class="section-title">学術活動</h2>
+      <div class="activities-grid">
+        <div class="activity-card">
+          <h3><a href="https://manga109.github.io/manga109-project-website/ja/index.html">Manga Lab</a></h3>
+          <p><strong>2026.5 - 現在</strong></p>
+          <p>Manga109などのデータセットの維持管理を含む、マンガ研究のための研究基盤を構築しています。</p>
+          <img src="images/manga_lab/manga_lab.png" alt="Manga Lab" style="max-width: 150px; margin-top: 15px;">
+        </div>
+        <div class="activity-card">
+          <h3>OpenOOD</h3>
+          <p><strong>2023.12 - 2024.07</strong></p>
+          <p>研究活動</p>
+          <p>共同研究者: <a href="https://jingkang50.github.io/">Jingkang Yang</a> （南洋理工大学）, <a href="https://scholar.google.com/citations?user=f3DQwmgAAAAJ&hl=en">Jingyang Zhang</a> （デューク大学）, <a href="https://alvinmingsf.github.io/">Yifei Ming</a> （Salesforce Research）</p>
+          <img src="images/openOOD/openood.png" alt="OpenOOD" style="max-width: 100%; margin-top: 15px;">
+        </div>
+        <div class="activity-card">
+          <h3>IEEE学生支部 代表 @東京大学</h3>
+          <p><strong>2023.4 - 現在</strong></p>
+          <p>特定分野の知識やスキルを高めるため、ワークショップ、招待講演、ハンズオンなど多様な活動を行っています。</p>
+          <p>東京にお越しの際はお気軽にご連絡ください！</p>
+          <p>詳細は<a href="https://sites.google.com/g.ecc.u-tokyo.ac.jp/ieee-student-branch/home?authuser=0">公式ページ</a>をご覧ください。</p>
+        </div>
+        <div class="activity-card">
+          <h3>査読経験</h3>
+          <p>CVPR2024-2025, MIRU2024 (Japanese), NeurIPS2024-2025, IJCV2024-2025, AAAI2025, MMM2025, ICLR2025, ACMTOMM2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hobby">
+    <div class="container">
+      <h2 class="section-title">趣味</h2>
+      <p>研究以外では、読書やマンガ、音楽鑑賞、映画、日本のプロ野球観戦を楽しんでいます。</p>
+      <p>📚 <a href="books.html">最近楽しんだ本</a>はこちら。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Atsuyuki Miyai. 最終更新: 2025年4月</p>
+    </div>
+  </footer>
+</body>
+</html>
